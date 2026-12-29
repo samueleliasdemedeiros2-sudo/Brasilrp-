@@ -61,23 +61,24 @@ jobs:
           cd "${RUNNER_TEMP}"
           curl --fail --location --silent --show-error \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" \
-            --output "godot.zip"
+            --output "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           curl --fail --location --silent --show-error \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/SHA512-SUMS.txt" \
             --output "SHA512-SUMS.txt"
           grep -F "  Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" SHA512-SUMS.txt \
             | sha512sum --check --status
-          unzip -q godot.zip -d "$godot_dir"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -d "$godot_dir"
           chmod +x "${godot_dir}/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
           echo "${godot_dir}" >> "$GITHUB_PATH"
 
           curl --fail --location --silent --show-error \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
-            --output "export_templates.tpz"
+            --output "Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
           grep -F "  Godot_v${GODOT_VERSION}-stable_export_templates.tpz" SHA512-SUMS.txt \
             | sha512sum --check --status
           mkdir -p "${RUNNER_TEMP}/export_templates"
-          unzip -q export_templates.tpz -d "${RUNNER_TEMP}/export_templates"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
+            -d "${RUNNER_TEMP}/export_templates"
           cp -a "${RUNNER_TEMP}/export_templates/templates/." \
             "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
           test -s "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable/android_debug.apk"
