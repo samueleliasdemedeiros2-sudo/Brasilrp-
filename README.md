@@ -17,11 +17,11 @@ Projeto-base em Godot Engine 4.x com GDScript e renderizador **Mobile**. O conte
 
 ## Exportar APK Android ARM64
 
-O preset `Android ARM64` em `export_presets.cfg` gera um APK de depuração para `arm64-v8a` (API mínima 23, alvo 35). Para exportar localmente:
+O preset `Android ARM64` em `export_presets.cfg` gera um APK de depuração para `arm64-v8a` (API mínima 24, alvo 34). Para exportar localmente:
 
 1. Use Godot **4.4.1** e instale seus modelos de exportação.
-2. Configure JDK 17 e Android SDK com platform 35, build-tools 35.0.0 e NDK 27.2.12479018.
-3. Execute `godot --headless --path . --editor --quit` para importar os recursos e então `godot --headless --path . --export-debug "Android ARM64" build/open-world-android.apk`.
+2. Configure JDK 17 e Android SDK com platform 34, build-tools 34.0.0 e NDK 27.2.12479018.
+3. Execute `godot --headless --path . --editor --quit` para importar os recursos e então `godot --headless --path . --install-android-build-template --export-debug "Android ARM64" build/open-world-android.apk`.
 
 O workflow `.github/workflows/android-apk.yml` instala essas versões, configura os caminhos do SDK/JDK no Godot e exporta em GitHub Actions ao enviar alterações para `main`, abrir pull requests para `main` ou disparar manualmente. O APK só é publicado como artifact se a exportação completar e o arquivo contiver a biblioteca `arm64-v8a`. Este preset é para testes de depuração; assinatura de release e publicação exigem configuração própria.
 
